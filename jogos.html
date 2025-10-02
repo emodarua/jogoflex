@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 2: Desafios Interativos de Flexbox</title>
+    <!-- Carregamento do Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de Fonte e Tema Dark (Herdada do index.html) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Fundo Slate Dark */
+            color: #F8FAFC; /* Texto principal claro */
+            min-height: 100vh;
+        }
+
+        /* Animações de Entrada Suaves (como no index.html) */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }\r\n            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        /* Estilo dos Cards de Jogo/Controle (Mais claro para profundidade) */
+        .game-card {
+            background-color: #1E293B; /* Slate-800 */
+            border: 1px solid #334155; /* Slate-700 */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Área de visualização do desafio */
+        .challenge-area {
+            min-height: 200px;
+            padding: 16px;
+            background-color: #0F172A; /* Fundo mais escuro */
+            border: 2px dashed #475569; /* Borda tracejada para indicar área de controle */
+        }
+        
+        /* Animação de sucesso */
+        @keyframes correctGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.9); }
+        }
+
+        .correct-animation {
+            animation: correctGlow 1.5s infinite alternate;
+            border-color: #10B981 !important;
+        }
+
+        /* Classe para o botão flutuante de navegação */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50; /* Garante que fique acima de outros elementos */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    
+    <!-- Header/Navigation Bar -->
+    <header class="w-full max-w-6xl py-4 mb-10 border-b border-slate-700/50 flex justify-between items-center animate-fadeInUp">
+        <h1 class="text-xl font-extrabold text-emerald-400 tracking-wider">FLEX.ARCHITECT</h1>
+        <div class="text-sm font-medium space-x-4 flex items-center">
+            <span class="text-slate-400">Progresso:</span>
+            <div class="w-24 h-2 bg-slate-700 rounded-full">
+                <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 50%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl mx-auto pb-24">
+        <h2 class="text-3xl sm:text-4xl font-black mb-4 text-center animate-fadeInUp" style="animation-delay: 0.1s;">
+            Fase 2: Desafios Interativos de Flexbox
+        </h2>
+        <p class="text-slate-400 text-center mb-12 animate-fadeInUp" style="animation-delay: 0.2s;">
+            Domine as propriedades-chave: Justify Content, Align Items e Gap.
+        </p>
+
+        <!-- Desafio 1: Justify Content -->
+        <section id="challenge1" class="game-card p-6 rounded-2xl mb-8 animate-fadeInUp" style="animation-delay: 0.3s;">
+            <h3 class="text-2xl font-bold mb-4 text-emerald-400">Desafio 1: Alinhamento Horizontal (Justify)</h3>
+            <p class="text-slate-300 mb-4">Mova os três painéis vermelhos para a **extrema direita** do contêiner, utilizando a propriedade `justify-content`.</p>
+
+            <!-- Área de Visualização do Desafio -->
+            <div id="user-container-1" class="challenge-area flex rounded-lg mb-6 transition-all duration-700">
+                <div class="w-16 h-16 bg-red-500 rounded-lg m-1"></div>
+                <div class="w-16 h-16 bg-red-500 rounded-lg m-1"></div>
+                <div class="w-16 h-16 bg-red-500 rounded-lg m-1"></div>
+            </div>
+
+            <!-- Controles -->
+            <div class="grid grid-cols-2 gap-4">
+                <select id="justify-select" class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg p-3">
+                    <option value="flex-start">flex-start</option>
+                    <option value="flex-end">flex-end</option>
+                    <option value="center">center</option>
+                    <option value="space-between">space-between</option>
+                    <option value="space-around">space-around</option>
+                </select>
+                <button id="check-btn-1" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg transition-colors">Verificar</button>
+            </div>
+            <p id="feedback-1" class="mt-4 text-center font-semibold transition-all duration-300"></p>
+            <button id="reset-btn-1" class="text-sm mt-2 text-slate-400 hover:text-red-400 transition-colors w-full">Resetar</button>
+        </section>
+
+        <!-- Desafio 2: Align Items -->
+        <section id="challenge2" class="game-card p-6 rounded-2xl mb-8 animate-fadeInUp" style="animation-delay: 0.4s;">
+            <h3 class="text-2xl font-bold mb-4 text-emerald-400">Desafio 2: Alinhamento Vertical (Align)</h3>
+            <p class="text-slate-300 mb-4">Centralize o painel amarelo **verticalmente** no contêiner, utilizando a propriedade `align-items`.</p>
+
+            <!-- Área de Visualização do Desafio -->
+            <div id="user-container-2" class="challenge-area flex flex-row rounded-lg mb-6 transition-all duration-700 h-64">
+                <div class="w-16 h-16 bg-amber-500 rounded-lg m-1"></div>
+            </div>
+
+            <!-- Controles -->
+            <div class="grid grid-cols-2 gap-4">
+                <select id="align-select" class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg p-3">
+                    <option value="items-start">items-start</option>
+                    <option value="items-end">items-end</option>
+                    <option value="items-center">items-center</option>
+                    <option value="items-baseline">items-baseline</option>
+                    <option value="items-stretch">items-stretch</option>
+                </select>
+                <button id="check-btn-2" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg transition-colors">Verificar</button>
+            </div>
+            <p id="feedback-2" class="mt-4 text-center font-semibold transition-all duration-300"></p>
+            <button id="reset-btn-2" class="text-sm mt-2 text-slate-400 hover:text-red-400 transition-colors w-full">Resetar</button>
+        </section>
+
+        <!-- Desafio 3: Gap -->
+        <section id="challenge3" class="game-card p-6 rounded-2xl mb-8 animate-fadeInUp" style="animation-delay: 0.5s;">
+            <h3 class="text-2xl font-bold mb-4 text-emerald-400">Desafio 3: Espaçamento Controlado (Gap)</h3>
+            <p class="text-slate-300 mb-4">Ajuste o espaçamento entre os painéis azuis para exatamente **32px** (equivalente a `gap-8` no Tailwind).</p>
+
+            <!-- Área de Visualização do Desafio -->
+            <div id="user-container-3" class="challenge-area flex flex-row justify-center items-center rounded-lg mb-6 transition-all duration-700">
+                <div class="w-16 h-16 bg-sky-500 rounded-lg"></div>
+                <div class="w-16 h-16 bg-sky-500 rounded-lg"></div>
+                <div class="w-16 h-16 bg-sky-500 rounded-lg"></div>
+            </div>
+
+            <!-- Controles -->
+            <div class="mb-4">
+                <label for="gap-range" class="block text-sm font-medium text-slate-300 mb-2">Gap (0px - 64px): <span id="gap-value" class="text-emerald-400 font-bold">0px</span></label>
+                <input type="range" id="gap-range" min="0" max="64" value="0" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <button id="check-btn-3" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-lg transition-colors">Verificar</button>
+                <button id="apply-btn-3" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-3 rounded-lg transition-colors">Aplicar Gap</button>
+            </div>
+            <p id="feedback-3" class="mt-4 text-center font-semibold transition-all duration-300"></p>
+            <button id="reset-btn-3" class="text-sm mt-2 text-slate-400 hover:text-red-400 transition-colors w-full">Resetar</button>
+        </section>
+        
+    </main>
+    
+    <!-- Botão de Navegação para a Próxima Fase (Quiz) -->
+    <button id="next-phase-button" class="floating-cta px-8 py-4 text-lg font-bold text-white bg-indigo-600 rounded-full transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-400/50 uppercase tracking-widest shadow-xl shadow-indigo-900/50">
+        Próxima Fase: Quiz de Domínio (Fase 3) 💡
+    </button>
+
+
+    <script>
+        // Lógica de Microinterações e Desafios (Mantida do arquivo original)
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Lógica de Navegação Adicionada ---
+            document.getElementById('next-phase-button').addEventListener('click', () => {
+                // Redirecionamento real para o Quiz (Fase 3)
+                window.location.href = 'quiz.html';
+            });
+            // --------------------------------------
+
+            // Desafio 1: Justify Content
+            const userContainer1 = document.getElementById('user-container-1');
+            const justifySelect = document.getElementById('justify-select');
+            const checkBtn1 = document.getElementById('check-btn-1');
+            const resetBtn1 = document.getElementById('reset-btn-1');
+            const feedback1 = document.getElementById('feedback-1');
+            const targetJustify = 'flex-end'; // O objetivo é a extrema direita
+
+            // 1. Aplicação em Tempo Real
+            justifySelect.addEventListener('change', (e) => {
+                userContainer1.style.justifyContent = e.target.value;
+            });
+            
+            // Reset
+            resetBtn1.addEventListener('click', () => {
+                userContainer1.style.justifyContent = 'flex-start';
+                justifySelect.value = 'flex-start';
+                checkBtn1.disabled = false;
+                feedback1.textContent = '';
+                userContainer1.classList.remove('correct-animation');
+            });
+            
+            // 2. Lógica de Verificação
+            checkBtn1.addEventListener('click', () => {
+                if (justifySelect.value === targetJustify) {
+                    feedback1.textContent = 'Parabéns! justify-content: flex-end Aplicado com Sucesso! ✅';
+                    feedback1.classList.add('text-emerald-400');
+                    feedback1.classList.remove('text-red-400');
+                    userContainer1.classList.add('correct-animation');
+                    checkBtn1.disabled = true;
+                } else {
+                    feedback1.textContent = 'Tente novamente. O alinhamento horizontal não está na extrema direita.';
+                    feedback1.classList.add('text-red-400');
+                    feedback1.classList.remove('text-emerald-400');
+                    userContainer1.classList.remove('correct-animation');
+                }
+            });
+
+
+            // Desafio 2: Align Items
+            const userContainer2 = document.getElementById('user-container-2');
+            const alignSelect = document.getElementById('align-select');
+            const checkBtn2 = document.getElementById('check-btn-2');
+            const resetBtn2 = document.getElementById('reset-btn-2');
+            const feedback2 = document.getElementById('feedback-2');
+            const targetAlign = 'items-center'; // O objetivo é a centralização vertical
+
+            // 1. Aplicação em Tempo Real
+            alignSelect.addEventListener('change', (e) => {
+                // Tailwind usa classes, então removemos a classe antiga e adicionamos a nova
+                userContainer2.classList.remove('items-start', 'items-end', 'items-center', 'items-baseline', 'items-stretch');
+                userContainer2.classList.add(e.target.value);
+            });
+            
+            // Reset
+            resetBtn2.addEventListener('click', () => {
+                userContainer2.classList.remove('items-start', 'items-end', 'items-center', 'items-baseline', 'items-stretch', 'correct-animation');
+                userContainer2.classList.add('items-start');
+                alignSelect.value = 'items-start';
+                checkBtn2.disabled = false;
+                feedback2.textContent = '';
+            });
+
+            // 2. Lógica de Verificação
+            checkBtn2.addEventListener('click', () => {
+                if (alignSelect.value === 'items-center') {
+                    feedback2.textContent = 'Perfeito! align-items: center aplicado, garantindo o alinhamento vertical. ✅';
+                    feedback2.classList.add('text-emerald-400');
+                    feedback2.classList.remove('text-red-400');
+                    userContainer2.classList.add('correct-animation');
+                    checkBtn2.disabled = true;
+                } else {
+                    feedback2.textContent = 'Quase lá! O painel precisa estar centralizado verticalmente.';
+                    feedback2.classList.add('text-red-400');
+                    feedback2.classList.remove('text-emerald-400');
+                    userContainer2.classList.remove('correct-animation');
+                }
+            });
+
+
+            // Desafio 3: Gap
+            const userContainer3 = document.getElementById('user-container-3');
+            const gapRange = document.getElementById('gap-range');
+            const gapValue = document.getElementById('gap-value');
+            const applyBtn3 = document.getElementById('apply-btn-3');
+            const checkBtn3 = document.getElementById('check-btn-3');
+            const resetBtn3 = document.getElementById('reset-btn-3');
+            const feedback3 = document.getElementById('feedback-3');
+            const targetGap3 = 32; // O objetivo é 32px (gap-8)
+
+            // 1. Aplicação em Tempo Real (Range + Botão Aplicar)
+            gapRange.addEventListener('input', () => {
+                gapValue.textContent = `${gapRange.value}px`;
+            });
+            
+            applyBtn3.addEventListener('click', () => {
+                userContainer3.style.gap = `${gapRange.value}px`;
+            });
+
+            // Reset
+            resetBtn3.addEventListener('click', () => {
+                userContainer3.style.gap = '0px';
+                gapRange.value = 0;
+                gapValue.textContent = '0px';
+                checkBtn3.disabled = false;
+                feedback3.textContent = '';
+                userContainer3.classList.remove('correct-animation');
+            });
+            
+            // 2. Lógica de Verificação
+            checkBtn3.addEventListener('click', () => {
+                const currentGap = parseInt(gapRange.value);
+                if (currentGap === targetGap3) {
+                    feedback3.textContent = 'Gap de 32px Atingido! 📏 Precisão máxima.';
+                    feedback3.classList.add('text-emerald-400');
+                    feedback3.classList.remove('text-red-400');
+                    userContainer3.classList.add('correct-animation');
+                    checkBtn3.disabled = true;
+                } else if (currentGap < targetGap3) {
+                    feedback3.textContent = `Aumente! Você está em ${currentGap}px, precisa de ${targetGap3}px.`;
+                    feedback3.classList.add('text-red-400');
+                    feedback3.classList.remove('text-emerald-400');
+                    userContainer3.classList.remove('correct-animation');
+                } else {
+                    feedback3.textContent = `Diminua! Você está em ${currentGap}px, precisa de ${targetGap3}px.`;
+                    feedback3.classList.add('text-red-400');
+                    feedback3.classList.remove('text-emerald-400');
+                    userContainer3.classList.remove('correct-animation');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

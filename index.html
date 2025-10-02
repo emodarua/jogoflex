@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox: A Arquitetura da Elegância | Menu Introdutório</title>
+    <!-- Carregamento do Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de Fonte Inter (Tailwind padrão) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Fundo Slate Dark (Elegância) */
+            color: #F8FAFC; /* Texto principal claro */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Classes de animação padrão (FadeIn) */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards; /* Curva de aceleração elegante */
+        }
+
+        /* Animação do botão ao focar/hover */
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); /* Cor de destaque esmeralda */
+        }
+
+        /* Estilo para listas/cards de informação */
+        .info-card {
+            background-color: #1E293B; /* Slate-800 */
+            border: 1px solid #334155; /* Slate-700 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    
+    <!-- Header/Navigation Bar (Minimalista e Elegante) -->
+    <header class="w-full max-w-6xl py-4 mb-10 border-b border-slate-700/50 flex justify-between items-center animate-fadeInUp">
+        <h1 class="text-xl font-extrabold text-emerald-400 tracking-wider">FLEX.ARCHITECT</h1>
+        <nav class="text-sm font-medium space-x-4 hidden sm:block">
+            <a href="index.html" class="text-white hover:text-emerald-400 transition-colors">Início</a>
+            <a href="jogos.html" class="text-white hover:text-emerald-400 transition-colors">Desafios</a>
+            <a href="quiz.html" class="text-white hover:text-emerald-400 transition-colors">Quiz</a>
+        </nav>
+    </header>
+
+    <main class="w-full max-w-4xl flex-grow flex flex-col items-center">
+        <!-- Seção Principal (Título e CTA) -->
+        <section class="text-center p-6 sm:p-10 bg-slate-800/60 backdrop-blur-sm rounded-3xl shadow-2xl shadow-slate-900/50 animate-fadeInUp mb-12" style="animation-delay: 0.2s;">
+            <span class="text-lg font-semibold text-emerald-400 mb-2 block tracking-widest uppercase">Fase 1: Introdução</span>
+            
+            <h2 class="text-4xl sm:text-6xl font-black mb-6 leading-tight">
+                A Arquitetura da <span class="text-emerald-400">Elegância</span> no CSS
+            </h2>
+            
+            <p class="text-slate-300 text-base sm:text-xl max-w-2xl mx-auto mb-10">
+                O Flexbox é a **espinha dorsal** do design responsivo moderno. Domine a arte de distribuir, alinhar e ordenar elementos com **precisão cirúrgica** para criar layouts profissionais, rápidos e intuitivos.
+            </p>
+
+            <div class="mb-10 w-full max-w-sm mx-auto p-4 bg-slate-900/50 rounded-xl border border-slate-700/50">
+                <div class="flex justify-between items-center mb-2">
+                    <p class="text-sm font-medium text-slate-400">Nível Atual: Módulo Introdutório</p>
+                    <span class="text-xs font-bold bg-emerald-700/50 text-emerald-300 px-3 py-1 rounded-full">Pronto</span>
+                </div>
+                <div class="h-2 bg-slate-700 rounded-full">
+                    <!-- Simulação de progresso inicial -->
+                    <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 25%;"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">Próxima Parada: Desafios Interativos (75% de Conclusão)</p>
+            </div>
+
+            <button id="next-phase-button" class="btn-glow inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-emerald-600 rounded-xl transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-emerald-400/50 uppercase tracking-widest">
+                💥 <span class="text-xl">Iniciar Fase 2: O Desafio</span>
+            </button>
+        </section>
+
+        <!-- Seção de Conteúdo Informativo Adicional -->
+        <section class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            
+            <!-- Card 1: Pilares Essenciais -->
+            <div class="info-card p-6 rounded-2xl animate-fadeInUp" style="animation-delay: 0.4s;">
+                <h3 class="flex items-center text-xl font-bold mb-4 text-indigo-400">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <span class="text-2xl font-extrabold">Pilares Essenciais</span>
+                </h3>
+                <ul class="space-y-4 text-slate-300">
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 font-extrabold text-lg mr-2">1.</span>
+                        <p>
+                            <strong class="text-white text-lg">Eixo Principal (Main Axis):</strong> Define a direção dos itens (linha ou coluna). É controlado por <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">flex-direction</code>.
+                        </p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 font-extrabold text-lg mr-2">2.</span>
+                        <p>
+                            <strong class="text-white text-lg">Eixo Cruzado (Cross Axis):</strong> Perpendicular ao eixo principal. Usado para alinhamento vertical/horizontal. Controlado por <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">align-items</code>.
+                        </p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 font-extrabold text-lg mr-2">3.</span>
+                        <p>
+                            <strong class="text-white text-lg">Contêiner vs. Itens:</strong> Flexbox exige que você entenda a diferença entre o elemento <span class="font-semibold text-indigo-300">pai</span> (<code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">display: flex</code>) e os elementos <span class="font-semibold text-indigo-300">filhos</span>.
+                        </p>
+                    </li>
+                </ul>
+                <p class="text-sm text-slate-400 mt-5 border-t border-slate-700 pt-3">
+                    *Foco na clareza. Layouts complexos se tornam simples quando você domina <strong class="text-white">esses dois eixos</strong>.*
+                </p>
+            </div>
+
+            <!-- Card 2: O Que Esperar da Jornada -->
+            <div class="info-card p-6 rounded-2xl animate-fadeInUp" style="animation-delay: 0.6s;">
+                <h3 class="flex items-center text-xl font-bold mb-4 text-indigo-400">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.276a11.018 11.018 0 00-3.668-3.668m-3.921 0a11.018 11.018 0 00-3.668 3.668m0 3.921a11.018 11.018 0 003.668 3.668m3.921 0a11.018 11.018 0 003.668-3.668M12 21a9 9 0 100-18 9 9 0 000 18z"></path></svg>
+                    <span class="text-2xl font-extrabold">Sua Jornada de Domínio</span>
+                </h3>
+                <ul class="space-y-4 text-slate-300">
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 font-extrabold text-lg mr-2">Fase 2:</span>
+                        <p>
+                            <strong class="text-white">Desafios Interativos</strong> (<code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">jogos.html</code>): Aplique propriedades como <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">justify-content</code>, <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">align-items</code> e <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">gap</code> em tempo real.
+                        </p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 font-extrabold text-lg mr-2">Fase 3:</span>
+                        <p>
+                            <strong class="text-white">Quiz de Domínio</strong> (<code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">quiz.html</code>): Teste seu conhecimento teórico sobre propriedades mais avançadas (<code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">flex-grow</code>, <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">flex-shrink</code>, <code class="bg-slate-700 px-1 py-0.5 rounded text-yellow-300">flex-basis</code>, etc.).
+                        </p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 font-extrabold text-lg mr-2">Meta:</span>
+                        <p>
+                            Ao final, você estará <strong class="text-white text-lg">apto(a) a criar</strong> qualquer componente moderno, responsivo e bem alinhado com o mínimo de código.
+                        </p>
+                    </li>
+                </ul>
+                <p class="text-sm text-slate-400 mt-5 border-t border-slate-700 pt-3">
+                    *Cada fase é projetada para reforçar a <strong class="text-white">memória muscular do código</strong> e o entendimento conceitual.*
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // Funções de Microinteração e Lógica
+        
+        document.getElementById('next-phase-button').addEventListener('click', () => {
+            const btn = document.getElementById('next-phase-button');
+            const originalText = btn.textContent;
+            
+            // 1. Feedback visual (Microinteração de Loading)
+            btn.textContent = 'Carregando...';
+            btn.classList.add('opacity-70');
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = 'Sucesso! 🎉';
+            }, 500);
+
+            // 2. Redirecionamento real após feedback
+             setTimeout(() => {
+                window.location.href = 'jogos.html'; // Redireciona para a Fase 2
+            }, 1500);
+        });
+
+        // Configurações e Logs
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Layout introdutório (Dark Mode) carregado com informações expandidas.');
+        });
+    </script>
+</body>
+</html>

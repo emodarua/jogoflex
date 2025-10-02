@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 3: Quiz de Domínio Flexbox | Celebração</title>
+    <!-- Carregamento do Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de Fonte Inter (Herdada do index.html) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Fundo Slate Dark (Elegância) */
+            color: #F8FAFC; /* Texto principal claro */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animações de Entrada Suaves (como no index.html) */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        /* Efeito de brilho em botões de acerto */
+        @keyframes successGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.9); }
+        }
+        .success-glow {
+            animation: successGlow 1s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    
+    <!-- Header/Navigation Bar -->
+    <header class="w-full max-w-4xl mx-auto py-4 mb-10 border-b border-slate-700/50 flex justify-between items-center animate-fadeInUp">
+        <h1 class="text-xl font-extrabold text-emerald-400 tracking-wider">FLEX.ARCHITECT</h1>
+        <div class="text-sm font-medium space-x-4 flex items-center">
+            <span class="text-slate-400">Fase 3: Quiz</span>
+        </div>
+    </header>
+
+    <main class="w-full max-w-4xl mx-auto flex-grow flex flex-col justify-center items-center">
+        <div id="quiz-container" class="w-full p-6 sm:p-10 bg-slate-800/60 backdrop-blur-sm rounded-3xl shadow-2xl shadow-slate-900/50 animate-fadeInUp" style="animation-delay: 0.2s;">
+            
+            <!-- Barra de Progresso (Fases) -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-2">
+                    <p class="text-sm font-medium text-slate-400">Perguntas Concluídas: <span id="progress-text">0/5 Pontos</span></p>
+                    <p class="text-sm font-medium text-slate-400" id="phase-text">Questão 1 de 5</p>
+                </div>
+                <div class="h-3 bg-slate-700 rounded-full">
+                    <div id="progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Área da Questão -->
+            <div id="question-area">
+                <h2 id="question-text" class="text-2xl sm:text-3xl font-bold mb-6 text-white leading-snug">
+                    [Texto da Questão]
+                </h2>
+                
+                <div id="answer-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <!-- Botões de Resposta serão inseridos aqui -->
+                </div>
+
+                <!-- Explicação e Feedback -->
+                <div id="explanation-area" class="hidden p-4 rounded-xl bg-slate-700/50 border border-slate-600 mb-6 transition-all duration-300">
+                    <p class="font-bold text-emerald-400 mb-2">💡 Explicação:</p>
+                    <p id="explanation-text" class="text-slate-300 text-sm"></p>
+                </div>
+
+                <!-- Área de Resultados Finais -->
+                <div id="results-area" class="hidden text-center">
+                    <span class="text-6xl mb-4 block" id="result-icon">🏆</span>
+                    <h3 class="text-4xl font-black mb-2 text-emerald-400" id="result-title"></h3>
+                    <p class="text-xl text-slate-300 mb-6" id="result-message"></p>
+                </div>
+            </div>
+
+            <!-- Botão de Próxima Questão / Finalizar -->
+            <button id="next-button" disabled class="w-full px-6 py-3 text-lg font-bold text-white bg-emerald-600 rounded-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                Verificar Resposta
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // Definição das Perguntas
+        const questions = [
+            {
+                question: "Qual propriedade do Flexbox é usada para alinhar itens horizontalmente dentro do contêiner?",
+                answers: [
+                    { text: "align-items", isCorrect: false },
+                    { text: "justify-content", isCorrect: true },
+                    { text: "flex-direction", isCorrect: false },
+                    { text: "align-content", isCorrect: false }
+                ],
+                explanation: "`justify-content` controla o alinhamento dos itens ao longo do eixo principal (horizontal, por padrão), enquanto `align-items` controla o eixo cruzado (vertical)."
+            },
+            {
+                question: "Qual valor de `flex-direction` inverte a ordem dos itens de uma linha?",
+                answers: [
+                    { text: "column", isCorrect: false },
+                    { text: "row", isCorrect: false },
+                    { text: "row-reverse", isCorrect: true },
+                    { text: "column-reverse", isCorrect: false }
+                ],
+                explanation: "`row-reverse` inverte a direção do eixo principal, colocando o último item como o primeiro no contêiner."
+            },
+            {
+                question: "Para que o `flex-shrink` de um item flex funcione, qual é a propriedade que deve ser definida no seu valor?",
+                answers: [
+                    { text: "flex-grow", isCorrect: false },
+                    { text: "flex-basis", isCorrect: false },
+                    { text: "display: flex", isCorrect: false },
+                    { text: "O contêiner deve ter itens que excedam o espaço disponível", isCorrect: true }
+                ],
+                explanation: "`flex-shrink` dita o quanto um item deve encolher, mas só entra em ação se a soma dos tamanhos dos itens exceder o tamanho do contêiner, forçando o encolhimento."
+            },
+            {
+                question: "Qual é a propriedade shorthand que combina `flex-grow`, `flex-shrink` e `flex-basis`?",
+                answers: [
+                    { text: "flex", isCorrect: true },
+                    { text: "flex-flow", isCorrect: false },
+                    { text: "flex-wrap", isCorrect: false },
+                    { text: "flex-box", isCorrect: false }
+                ],
+                explanation: "A propriedade `flex` é a shorthand (taquigrafia) para `flex-grow`, `flex-shrink` e `flex-basis` na ordem."
+            },
+            {
+                question: "Para centralizar um item perfeitamente (horizontal e verticalmente) em um contêiner flex, quais propriedades você usaria no contêiner?",
+                answers: [
+                    { text: "justify-items: center; align-self: center;", isCorrect: false },
+                    { text: "justify-content: center; align-items: center;", isCorrect: true },
+                    { text: "text-align: center; vertical-align: middle;", isCorrect: false },
+                    { text: "place-items: center;", isCorrect: false } // place-items é para Grid
+                ],
+                explanation: "`justify-content: center` centraliza no eixo principal (horizontal) e `align-items: center` centraliza no eixo cruzado (vertical)."
+            }
+        ];
+
+        // Variáveis de Estado
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isAnswerSelected = false;
+        let isQuizFinished = false;
+
+        // Elementos do DOM
+        const questionText = document.getElementById('question-text');
+        const answerButtons = document.getElementById('answer-buttons');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const phaseText = document.getElementById('phase-text');
+        const progressText = document.getElementById('progress-text');
+        const explanationTextEl = document.getElementById('explanation-text');
+        const explanationArea = document.getElementById('explanation-area');
+        const resultsArea = document.getElementById('results-area');
+        const resultTitle = document.getElementById('result-title');
+        const resultMessage = document.getElementById('result-message');
+        const resultIcon = document.getElementById('result-icon');
+
+
+        // Funções Principais
+        
+        function updateProgressBar() {
+            const progress = (currentQuestionIndex / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            phaseText.textContent = `Questão ${currentQuestionIndex + 1} de ${questions.length}`;
+            if (currentQuestionIndex >= questions.length) {
+                phaseText.textContent = `Fim das Questões`;
+            }
+        }
+
+        function loadQuestion() {
+            isAnswerSelected = false;
+            nextButton.textContent = 'Verificar Resposta';
+            nextButton.disabled = true;
+            explanationArea.classList.add('hidden');
+            
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Atualiza o texto da questão
+            questionText.textContent = currentQuestion.question;
+
+            // Limpa botões antigos
+            answerButtons.innerHTML = '';
+
+            // Cria novos botões de resposta
+            currentQuestion.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.textContent = answer.text;
+                button.classList.add(
+                    'px-4', 'py-4', 'bg-slate-700', 'text-left', 'text-white', 
+                    'font-medium', 'rounded-xl', 'transition-all', 'duration-300', 
+                    'hover:bg-emerald-700/50', 'hover:shadow-lg', 'shadow-slate-900/50',
+                    'text-sm' // Mobile-first: Fonte menor para telas pequenas
+                );
+                button.dataset.correct = answer.isCorrect;
+                button.addEventListener('click', selectAnswer);
+                answerButtons.appendChild(button);
+            });
+        }
+
+        function selectAnswer(e) {
+            if (isAnswerSelected) return; // Impede múltiplas seleções
+            isAnswerSelected = true;
+
+            const selectedButton = e.target;
+            const isCorrect = selectedButton.dataset.correct === 'true';
+            
+            // Desabilita todos os botões de resposta
+            Array.from(answerButtons.children).forEach(button => {
+                button.disabled = true;
+                button.classList.remove('hover:bg-emerald-700/50', 'hover:shadow-lg');
+            });
+
+            // Feedback Visual na Seleção
+            if (isCorrect) {
+                selectedButton.classList.add('bg-green-700', 'success-glow');
+                score++;
+            } else {
+                selectedButton.classList.add('bg-red-700');
+                // Adiciona destaque no botão correto
+                Array.from(answerButtons.children).forEach(button => {
+                    if (button.dataset.correct === 'true') {
+                        button.classList.add('bg-green-700', 'border', 'border-green-400');
+                    }
+                });
+            }
+
+            // Exibe a explicação
+            explanationTextEl.textContent = questions[currentQuestionIndex].explanation;
+            explanationArea.classList.remove('hidden');
+
+            // Atualiza barra de progresso (Pontos)
+            progressText.textContent = `${score}/${questions.length} Pontos`;
+
+            // Muda o botão para AVANÇAR
+            nextButton.disabled = false;
+            setTimeout(() => {
+                nextButton.textContent = 'Próxima Pergunta >>';
+            }, 1000);
+        }
+        
+        function showResults() {
+            // Esconde a área da questão e mostra a área de resultados
+            document.getElementById('question-area').classList.add('hidden');
+            resultsArea.classList.remove('hidden');
+            
+            const totalQuestions = questions.length;
+            let result;
+
+            if (score === totalQuestions) {
+                result = {
+                    icon: '👑',
+                    title: 'Domínio Total!',
+                    message: `Você acertou todas as ${totalQuestions} questões! Sua maestria em Flexbox é inquestionável. Hora de construir layouts elegantes.`
+                };
+                nextButton.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            } else if (score >= totalQuestions * 0.6) {
+                result = {
+                    icon: '⭐',
+                    title: 'Excelente Trabalho!',
+                    message: `Você acertou ${score} de ${totalQuestions}. Um ótimo desempenho! Revise os pontos fracos e continue praticando.`
+                };
+                nextButton.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+            } else {
+                result = {
+                    icon: '🛠️',
+                    title: 'Continue Praticando!',
+                    message: `Você acertou ${score} de ${totalQuestions}. Concentre-se nos desafios interativos para solidificar seu conhecimento.`
+                };
+                nextButton.classList.add('bg-red-600', 'hover:bg-red-500');
+            }
+            
+            resultIcon.textContent = result.icon;
+            resultTitle.textContent = result.title;
+            resultMessage.textContent = result.message;
+
+            // Botão para Recomeçar ou Voltar
+            nextButton.textContent = 'Voltar ao Menu Inicial';
+            nextButton.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+            nextButton.disabled = false;
+            isQuizFinished = true; // Marca que o quiz terminou
+        }
+        
+        // Listener principal do botão (Verificar / Avançar / Finalizar)
+        nextButton.addEventListener('click', () => {
+            if (isQuizFinished) {
+                // Se o quiz terminou, redireciona para o menu inicial
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Se o botão está agindo como AVANÇAR
+            if (isAnswerSelected) {
+                currentQuestionIndex++;
+                
+                // Limpa classes de feedback do botão
+                nextButton.classList.remove('bg-green-700', 'hover:bg-green-600', 'shadow-green-600/50', 'bg-red-700', 'hover:bg-red-600', 'shadow-red-600/50');
+                nextButton.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+                
+                // Atualiza a barra de progresso (Fases) e carrega a próxima questão
+                updateProgressBar(); // Atualiza a barra visualmente para a próxima fase
+                loadQuestion();
+            } else {
+                // Caso o botão esteja como VERIFICAR (apenas deve ocorrer se houver bug, pois o botão é desabilitado)
+                console.warn('Botão de verificar clicado sem resposta selecionada.');
+            }
+        });
+
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuestion();
+            updateProgressBar();
+        });
+
+    </script>
+</body>
+</html>
